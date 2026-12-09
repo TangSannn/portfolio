@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jereecodee | Purnomo Jeremy Bambang – Web Developer</title>
+  <meta name="description" content="Portofolio Purnomo Jeremy Bambang (Jereecodee): mahasiswa Teknik Informatika Institut Teknologi PLN, web developer, dan koordinator kepanitiaan.">
+  <meta name="theme-color" content="#ffd21f">
+
+  <!-- Terapkan tema tersimpan sebelum halaman dirender (hindari kedip putih) -->
+  <script>
+    (function () {
+      var t = 'light';
+      try { t = localStorage.getItem('jc-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.setAttribute('data-bs-theme', t);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <div class="scroll-progress" id="progress" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursor" aria-hidden="true"></div>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg">
+      <div class="container-xl">
+        <a class="brand" href="#hero" aria-label="Kembali ke atas">
+          <span class="brand-sq"></span>root@jereecodee:~#<span class="brand-dot">.</span>
+        </a>
+
+        <div class="d-flex align-items-center gap-2 order-lg-3">
+          <button class="btn-theme" id="themeBtn" type="button" aria-label="Ganti tema terang atau gelap">
+            <i class="bi bi-moon-stars-fill" id="themeIcon"></i> <span id="themeText">DARK</span>
+          </button>
+          <button class="navbar-toggler btn-brut sm" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Buka menu">
+            <i class="bi bi-list"></i>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse justify-content-lg-end" id="mainNav">
+          <ul class="navbar-nav nav-links">
+            <li class="nav-item"><a class="nav-link" href="#hero">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#skills">Skill</a></li>
+            <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+            <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section id="hero" class="section-pad">
+      <div class="container-xl">
+        <div class="panel hero-panel">
+          <div class="panel-top">
+            <span class="label-dark">JEREECODE // PORTFOLIO 2026</span>
+            <span class="sticker yellow">WEB DEV &amp; ORGANIZER</span>
+          </div>
+
+          <div class="row g-4 g-xl-5 align-items-center mt-1">
+            <!-- Foto -->
+            <div class="col-lg-5 hero-anim" style="--d:.05s">
+              <div class="photo-wrap" id="tilt">
+                <div class="photo-card">
+                  <img src="assets/img/profile.jpg" alt="Foto Purnomo Jeremy Bambang" width="450" height="600">
+                  <span class="photo-qr" aria-hidden="true"><i class="bi bi-qr-code"></i></span>
+                </div>
+                <div class="sticker pink code-sticker"><span class="mono">const nama = "Jeree";</span></div>
+                <div class="sticker yellow note-sticker">
+                  <small class="mono">JEREECODEE / NOTE</small>
+                  <span class="mono">Mahasiswa Informatika yang suka bangun web &amp; memimpin tim.</span>
+                </div>
+              </div>
+              <div class="d-flex flex-wrap gap-2 mt-4">
+                <a href="#about" class="btn-brut white">ABOUT ME</a>
+                <a href="#skills" class="btn-brut orange">TECH STACK</a>
+                <a href="assets/Purnomo_Jeremy_Bambang_CV.pdf" class="btn-brut blue" target="_blank" rel="noopener"><i class="bi bi-file-earmark-person"></i> LIHAT CV</a>
+              </div>
+            </div>
+
+            <!-- Judul + terminal -->
+            <div class="col-lg-7">
+              <div class="d-flex flex-wrap gap-2 mb-3 hero-anim" style="--d:.15s">
+                <span class="sticker pink tilt-l">PURNOMO JEREMY BAMBANG</span>
+                <span class="chip">IT PLN • JAKARTA</span>
+              </div>
+
+              <h1 class="hero-title">
+                <span class="hero-anim" style="--d:.25s">CODING &amp;</span>
+                <span class="hl yellow hero-anim" style="--d:.35s">LEADING</span>
+                <span class="hero-anim" style="--d:.45s"><span class="hl pink">WEBSITES</span> <span>&amp; TEAMS</span><span class="title-dot">.</span></span>
+              </h1>
+
+              <p class="role-line mono hero-anim" style="--d:.55s">
+                <span class="text-pink">&gt;</span> <span id="roleText"></span><span class="caret">▌</span>
+              </p>
+
+              <div class="d-flex flex-wrap gap-2 mb-4 hero-anim" style="--d:.6s">
+                <span class="chip">LOC: JAKARTA, ID</span>
+                <span class="chip green">IPK 3.96</span>
+                <span class="chip">SEMESTER 5</span>
+              </div>
+
+              <!-- Terminal interaktif -->
+              <div class="term hero-anim" style="--d:.7s" id="term">
+                <div class="term-bar">
+                  <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+                  <span class="term-title mono">jeree@portfolio: ~</span>
+                </div>
+                <div class="term-body mono" id="termBody" aria-live="polite"></div>
+                <form class="term-input mono" id="termForm" autocomplete="off">
+                  <label for="termInput" class="prompt">jeree@portfolio:~$</label>
+                  <input id="termInput" type="text" spellcheck="false" autocapitalize="off" placeholder="ketik 'help' lalu Enter">
+                </form>
+                <div class="term-hints">
+                  <button type="button" data-cmd="help">help</button>
+                  <button type="button" data-cmd="about">about</button>
+                  <button type="button" data-cmd="skills">skills</button>
+                  <button type="button" data-cmd="exp">exp</button>
+                  <button type="button" data-cmd="projects">projects</button>
+                  <button type="button" data-cmd="contact">contact</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-bottom">
+            <span class="label-dark">001 // PORTFOLIO</span>
+            <span class="mono small">JAKARTA, INDONESIA • [0x7F]</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="section-pad">
+      <div class="container-xl">
+        <div class="panel">
+          <div class="panel-top">
+            <span class="label-dark">002 // ABOUT</span>
+            <span class="sticker yellow">PROFILE &amp; EXPERIMENTS</span>
+          </div>
+
+          <div class="row g-4 mt-1">
+            <div class="col-12">
+              <div class="card-brut overview">
+                <span class="sticker yellow sm">TEKNIK INFORMATIKA</span>
+                <h2 class="display">JEREECODEE <small class="mono">.dev</small></h2>
+                <p class="mono lead-mono">
+                  Mahasiswa <b>Semester 5 Teknik Informatika</b> di Institut Teknologi PLN. Saya punya dasar yang kuat di
+                  <mark>pemrograman web</mark>, jaringan, dan penggunaan berbagai perangkat pendukung seperti
+                  Visual Studio Code, XAMPP, Apache NetBeans, dan Cisco Packet Tracer.
+                </p>
+                <p class="mono lead-mono mb-0">
+                  Di luar kelas, saya aktif di kepanitiaan dan terbiasa memimpin divisi. Dari situ saya belajar
+                  berpikir kritis, berkomunikasi dengan efektif, berbicara di depan umum, dan cepat beradaptasi
+                  menghadapi tantangan baru.
+                </p>
+              </div>
+            </div>
+
+            <!-- Dino -->
+            <div class="col-lg-6">
+              <div class="card-brut green-top h-100">
+                <div class="card-meta"><span class="mono">[01] DINO_GAME.EXE</span><span class="mono" id="dinoHint">AUTOPLAY</span></div>
+                <div class="win">
+                  <div class="win-bar mono"><span>DINO_RUNNER.EXE</span><span class="win-btns"><i></i><i></i><i class="x"></i></span></div>
+                  <div class="win-body">
+                    <div class="win-row mono">
+                      <span><span class="status-dot"></span> DINO_RUNNER // <span id="dinoModeTxt">AUTO_PILOT</span></span>
+                      <span class="badge-dark" id="dinoDayTxt">DAY_MODE</span>
+                    </div>
+                    <div class="dino-frame">
+                      <canvas id="dinoCanvas" width="720" height="200" tabindex="0" aria-label="Game dinosaurus. Tekan spasi atau ketuk untuk melompat saat mode main."></canvas>
+                    </div>
+                    <div class="win-row mono mt-2">
+                      <span class="small">SYS_STATUS: 200 OK</span>
+                      <button type="button" class="btn-mini" id="dinoToggle">MAIN SENDIRI ▶</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Edukasi -->
+            <div class="col-lg-6">
+              <div class="card-brut blue-top h-100">
+                <div class="card-meta"><span class="mono">[02] EDUCATION_LOG</span><span class="badge-blue mono">2 ENTRIES</span></div>
+                <ol class="timeline">
+                  <li>
+                    <span class="tl-year mono">2024 – SEKARANG</span>
+                    <h3>Institut Teknologi PLN</h3>
+                    <p class="mono">Sarjana Teknik Informatika, Jakarta Barat. IPK <b>3.96</b>.</p>
+                  </li>
+                  <li>
+                    <span class="tl-year mono">2021 – 2024</span>
+                    <h3>SMAS YPPK Agustinus</h3>
+                    <p class="mono">Sekolah menengah atas di Sorong, Papua Barat Daya.</p>
+                  </li>
+                </ol>
+              </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="col-12">
+              <div class="stats">
+                <div class="stat"><span class="mono s-idx">01</span><strong class="count" data-count="3">0</strong><span class="mono s-lbl">PROJECT WEB</span></div>
+                <div class="stat"><span class="mono s-idx">02</span><strong class="count" data-count="6">0</strong><span class="mono s-lbl">KEPANITIAAN KULIAH</span></div>
+                <div class="stat"><span class="mono s-idx">03</span><strong class="count" data-count="3.96" data-decimals="2">0</strong><span class="mono s-lbl">IPK</span></div>
+                <div class="stat"><span class="mono s-idx">04</span><strong class="count" data-count="5">0</strong><span class="mono s-lbl">SERTIFIKASI</span></div>
+              </div>
+            </div>
+
+            <!-- Collab -->
+            <div class="col-12">
+              <div class="card-brut pink-card">
+                <span class="sticker yellow tilt-r grow">LET'S GROW!</span>
+                <span class="label-dark">STATUS // OPEN</span>
+                <h2 class="display mt-2">TERBUKA UNTUK KOLABORASI</h2>
+                <p class="mono">Lagi semangat belajar dan cari pengalaman baru. Kalau ada proyek web, kepanitiaan, atau kesempatan magang yang cocok, ayo ngobrol.</p>
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mt-3">
+                  <span class="sticker green tilt-l">OPEN TO COLLAB</span>
+                  <a href="#contact" class="btn-brut white">HUBUNGI SAYA [-&gt;]</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-bottom">
+            <span class="label-dark">002 // ABOUT SPEC</span>
+            <span class="mono small">JAKARTA, INDONESIA</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TECH STACK (MARQUEE) ============ -->
+    <section id="stack" class="section-pad">
+      <div class="container-xl">
+        <div class="panel">
+          <div class="panel-top">
+            <span class="label-dark">003 // TECH ARSENAL</span>
+            <span class="sticker yellow">LANGUAGES &amp; TOOLS</span>
+          </div>
+          <h2 class="display xl mt-3">TECH STACK<span class="title-dot blue">.</span></h2>
+          <p class="mono muted">Arahkan kursor ke ikon untuk menjeda animasi dan melihat warna aslinya.</p>
+
+          <div class="card-brut marquee-box">
+            <div class="marquee"><div class="marquee-track" id="marqueeA"></div></div>
+            <div class="marquee"><div class="marquee-track reverse" id="marqueeB"></div></div>
+          </div>
+
+          <div class="panel-bottom">
+            <span class="label-dark">003 // TECH ARSENAL</span>
+            <span class="mono small">PRIMARY: WEB &amp; PHP</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section id="skills" class="section-pad">
+      <div class="container-xl">
+        <div class="panel">
+          <div class="panel-top">
+            <span class="label-dark">004 // SKILL MATRIX</span>
+            <span class="sticker yellow">WEB &amp; SOFT SKILLS</span>
+          </div>
+          <h2 class="display xl mt-3"><span class="text-pink">SKILL</span> <span class="outline">MATRIX</span><span class="title-dot pink">.</span></h2>
+          <p class="mono muted">Ringkasan kemampuan yang saya pakai untuk belajar, membangun, dan memimpin.</p>
+
+          <div class="row g-4 mt-1">
+            <div class="col-lg-6">
+              <div class="card-brut h-100">
+                <div class="card-meta"><span class="mono">// DEPTH</span><span class="mono">SKALA 1–5</span></div>
+                <h3 class="display md">CORE EXPERTISE</h3>
+                <div id="skillBars" class="skill-bars"></div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="card-brut h-100">
+                <div class="card-meta"><span class="mono">// STACK</span><span class="mono">TOOLKIT</span></div>
+                <h3 class="display md">TOOLKIT</h3>
+                <div id="toolkit"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-bottom">
+            <span class="label-dark">004 // SKILL MATRIX</span>
+            <span class="mono small">JAKARTA, INDONESIA</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section id="experience" class="section-pad">
+      <div class="container-xl">
+        <div class="panel">
+          <div class="panel-top">
+            <span class="label-dark">005 // EXPERIENCE</span>
+            <span class="sticker blue">KLIK KARTU UNTUK DETAIL</span>
+          </div>
+          <h2 class="display xl mt-3">PENGALAMAN<span class="title-dot pink">.</span></h2>
+          <p class="mono muted">Pengalaman organisasi dan kepanitiaan selama kuliah, dari yang terbaru. Klik kartu untuk membaca cerita, foto, dan sertifikatnya.</p>
+
+          <div class="row g-4 mt-1" id="expGrid"></div>
+
+          <div class="panel-bottom">
+            <span class="label-dark">005 // EXPERIENCE</span>
+            <span class="mono small" id="expCount">6 ENTRIES</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section id="projects" class="section-pad">
+      <div class="container-xl">
+        <div class="panel">
+          <div class="panel-top">
+            <span class="label-dark">006 // PROJECTS</span>
+            <span class="sticker blue">LIVE WORKS &amp; DEPLOYMENTS</span>
+          </div>
+          <h2 class="display xl mt-3">PROJECT<span class="title-dot blue">.</span></h2>
+          <p class="mono muted">Website yang saya rancang dan bangun. Klik kartu untuk melihat detailnya.</p>
+
+          <div class="row g-4 mt-1" id="projGrid"></div>
+
+          <div class="panel-bottom">
+            <span class="label-dark">006 // PROJECTS</span>
+            <span class="mono small">JAKARTA, INDONESIA</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section-pad contact-sec">
+      <div class="container-xl text-center">
+        <span class="label-dark">007 // CONTACT</span>
+        <h2 class="display huge mt-3">LET'S <span class="hl yellow">BUILD</span><br>SOMETHING.</h2>
+
+        <div class="card-brut contact-card mx-auto">
+          <h3 class="display md">TERHUBUNG DENGAN SAYA</h3>
+          <p class="mono muted">$ ./connect --with jereecodee</p>
+          <div class="contact-actions">
+            <a class="btn-brut blue lg" href="https://www.linkedin.com/in/purnomo-j-bambang-714554329/" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i> LINKEDIN</a>
+            <a class="btn-brut pink lg" href="mailto:purnomojbambang@gmail.com"><i class="bi bi-envelope-fill"></i> KIRIM EMAIL</a>
+            <button class="btn-brut white lg" type="button" id="copyEmail"><i class="bi bi-clipboard"></i> SALIN EMAIL</button>
+            <a class="btn-brut yellow lg" href="assets/Purnomo_Jeremy_Bambang_CV.pdf" download><i class="bi bi-download"></i> UNDUH CV</a>
+          </div>
+          <p class="mono small muted mb-0 mt-3">purnomojbambang@gmail.com</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container-xl">
+      <div class="foot-top mono"><span class="status-dot"></span> SYSTEM TERMINATED // END OF PAGE</div>
+      <div class="foot-main">
+        <div>
+          <div class="foot-brand">JEREECODEE<span>.DEV</span></div>
+          <div class="mono foot-sub">PURNOMO JEREMY BAMBANG • WEB DEVELOPER</div>
+        </div>
+        <div class="d-flex gap-2 flex-wrap">
+          <a class="btn-brut white" href="https://www.linkedin.com/in/purnomo-j-bambang-714554329/" target="_blank" rel="noopener">LINKEDIN [-&gt;]</a>
+          <a class="btn-brut white pink-sh" href="mailto:purnomojbambang@gmail.com">EMAIL [-&gt;]</a>
+        </div>
+      </div>
+      <div class="foot-bottom mono"><span>© 2025 – <span id="year">2026</span> JEREECODEE</span><span>DESIGNED &amp; BUILT BY JEREE</span></div>
+    </div>
+  </footer>
+
+  <!-- ============ MODAL DETAIL ============ -->
+  <div class="modal fade" id="detailModal" tabindex="-1" aria-labelledby="detailTitle" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable modal-fullscreen-md-down">
+      <div class="modal-content">
+        <div class="modal-header">
+          <span class="label-dark" id="detailLabel">DETAIL</span>
+          <button type="button" class="btn-brut sm white" data-bs-dismiss="modal" aria-label="Tutup"><i class="bi bi-x-lg"></i> TUTUP</button>
+        </div>
+        <div class="modal-body" id="detailBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-brut mono" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
